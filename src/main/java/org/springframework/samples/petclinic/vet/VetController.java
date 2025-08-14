@@ -66,6 +66,12 @@ class VetController {
 		return vetRepository.getAllVetPage(pageable);
 	}
 
+	private Page<Vet> getPaginatedVets(int page) {
+		int pageSize = 5;
+		Pageable pageable = PageRequest.of(page - 1, pageSize);
+		return vetRepository.getAllVetPage(pageable);
+	}
+
 	@GetMapping({ "/vets" })
 	public @ResponseBody Vets showResourcesVetList() {
 		// Here we are returning an object of type 'Vets' rather than a collection of Vet
