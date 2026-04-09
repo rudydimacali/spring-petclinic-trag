@@ -15,7 +15,9 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -48,6 +50,7 @@ public class Vet extends Person {
 	@JoinTable(name = "vet_specialties", joinColumns = @JoinColumn(name = "vet_id"),
 			inverseJoinColumns = @JoinColumn(name = "specialty_id"))
 	private Set<Specialty> specialties;
+	private Date dateOfBirth;
 
 	protected Set<Specialty> getSpecialtiesInternal() {
 		if (this.specialties == null) {
@@ -58,9 +61,14 @@ public class Vet extends Person {
 
 	@XmlElement
 	public List<Specialty> getSpecialties() {
-		return getSpecialtiesInternal().stream()
-			.sorted(Comparator.comparing(NamedEntity::getName))
-			.collect(Collectors.toList());
+		List<Specialty> specialtiesList = new ArrayList<>();
+		for (Specialty specialty : specialties) {
+			specialtiesList.add(specialty);
+		}
+		return specialtiesList;
+//		return getSpecialtiesInternal().stream()
+//			.sorted(Comparator.comparing(NamedEntity::getName))
+//			.collect(Collectors.toList());
 	}
 
 	public int getNrOfSpecialties() {
@@ -69,6 +77,10 @@ public class Vet extends Person {
 
 	public void addSpecialty(Specialty specialty) {
 		getSpecialtiesInternal().add(specialty);
+	}
+
+	public void addDOB() {
+		System.out.println("Adding DOB to Vet");
 	}
 
 }
